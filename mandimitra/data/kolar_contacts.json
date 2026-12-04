@@ -1,0 +1,28 @@
+[
+  {
+    "type": "market",
+    "name": "APMC Kolar market office",
+    "phone": "08152-210090",
+    "email": "apmckolar@rediffmail.com",
+    "address": "Kolar Bangalore Bypass Road, Kolar",
+    "source": "https://www.remsl.in/wordpress/kolar-market-details/",
+    "status": "Directory listing only — call the office to verify hours, fees, and availability."
+  },
+  {
+    "type": "storage",
+    "name": "Kfdc Cold Storage",
+    "phone": "9740237366",
+    "contact": "M. Thippanna",
+    "address": "Kolar district, Karnataka",
+    "source": "https://www.napanta.com/hi/cold-storage/karnataka/kolar",
+    "status": "Directory listing only — confirm acceptance, crop suitability, price, and available capacity before use."
+  },
+  {
+    "type": "buyer_directory",
+    "name": "Agrimart Kolar",
+    "phone": "09986068595",
+    "address": "Doddapet, Kolar, Karnataka 563101",
+    "source": "https://www.bharatibiz.com/en/agrimart-kolar-099860-68595",
+    "status": "Public directory contact, not a verified partner or confirmed buyer. Call independently before relying on it."
+  }
+]

@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: ["mmdata:/data"]
+    restart: unless-stopped
+  retry-partners:   # resends failed partner webhooks every 5 minutes
+    build: .
+    env_file: .env
+    volumes: ["mmdata:/data"]
+    entrypoint: ["sh","-c","while true; do python -m mandimitra.cli retry-partners; sleep 300; done"]
+    restart: unless-stopped
+volumes: {mmdata: {}}

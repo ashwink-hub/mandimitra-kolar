@@ -1,0 +1,9 @@
+# docker compose -f docker-compose.demo.yml up --build   ->  http://localhost:8000/demo
+services:
+  demo:
+    build: .
+    env_file: .env.demo
+    ports: ["8000:8000"]
+    volumes: ["demodata:/data"]
+    restart: unless-stopped
+volumes: {demodata: {}}

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MandiMitra — Voice-First Bounded Agentic AI</title>
+<style>
+:root{
+  --bg:#0b120e;--panel:#121d16;--card:#17241c;--line:#26382d;
+  --fg:#e8f2eb;--mut:#8fa698;--g:#2ecc71;--gd:#176b3a;--b:#3b82f6;
+  --warn:#332910;--wl:#f5b041;--bad:#3b1a18;--bl:#ef6c60;
+  --phone:#0a0e0c;--screen:#d7e5d4;--screenfg:#102116;--key:#1e2622;--keyh:#2b3630;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil","Noto Sans Kannada","Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--panel)}
+header h1{margin:0;font-size:1.15rem;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.pill{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(46,204,113,.15);color:var(--g);border:1px solid rgba(46,204,113,.3)}
+.notice{background:var(--warn);border-bottom:1px solid #524016;color:#f7d58b;padding:7px 20px;font-size:.82rem}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:20px;max-width:1280px;margin:0 auto;padding:18px 20px 40px;align-items:start}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+
+/* Left: Feature Phone */
+.phone-wrap{position:sticky;top:16px}
+.phone{background:linear-gradient(160deg,#1f2622,#0c100e);border:2px solid #303d35;border-radius:30px;padding:16px 14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.speaker{width:48px;height:5px;background:#2f3a34;border-radius:3px;margin:0 auto 12px}
+.screen{background:var(--screen);color:var(--screenfg);border:3px solid #090d0b;border-radius:10px;padding:10px;min-height:245px;display:flex;flex-direction:column;justify-content:space-between;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem}
+.sbar{display:flex;justify-content:space-between;border-bottom:1px solid rgba(16,33,22,.2);padding-bottom:4px;margin-bottom:6px;font-weight:700;font-size:.72rem}
+.call-box{text-align:center;padding:6px 0}
+.call-status{font-weight:800;font-size:.84rem;text-transform:uppercase;letter-spacing:.4px}
+.wave{display:flex;justify-content:center;align-items:center;gap:3px;height:18px;margin:6px 0;opacity:.25}
+.wave.on{opacity:1}
+.wave span{width:3px;height:6px;background:#176b3a;border-radius:2px}
+.wave.on span{animation:w 0.7s infinite ease-in-out alternate}
+.wave.on span:nth-child(2){animation-delay:.15s}.wave.on span:nth-child(3){animation-delay:.3s}.wave.on span:nth-child(4){animation-delay:.45s}.wave.on span:nth-child(5){animation-delay:.2s}
+@keyframes w{from{height:4px}to{height:18px}}
+.transcript{background:rgba(255,255,255,.55);border-radius:6px;padding:6px 8px;margin:6px 0;font-family:system-ui,sans-serif;font-size:.8rem;max-height:92px;overflow-y:auto;line-height:1.35}
+.sms-box{background:#122419;color:#cfead8;border-radius:6px;padding:7px 8px;margin-top:6px;white-space:pre-line;font-size:.74rem;line-height:1.35}
+.keypad{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:12px}
+.kbtn{background:var(--key);color:#e6f0e8;border:1px solid #324038;border-radius:8px;padding:8px 6px;font-size:.78rem;font-weight:700;cursor:pointer;text-align:center}
+.kbtn:hover{background:var(--keyh)}.kbtn.active{border-color:var(--g);background:#173624;color:var(--g)}
+.call-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn{border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--gd)}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.blue{background:var(--b)}.btn.red{background:#9e2a2b}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:600}
+.phone-input{margin-top:10px}
+.phone-input textarea{width:100%;background:#0f1612;color:var(--fg);border:1px solid #2b3a31;border-radius:8px;padding:8px;font:inherit;font-size:.82rem;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chips button{font-size:.73rem;padding:4px 7px;background:#16221b;color:#b8cfc0;border:1px solid #2a3b31;border-radius:6px;cursor:pointer}
+.chips button:hover{border-color:var(--g);color:#fff}
+
+/* Right: X-Ray Console */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 160px}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--mut);margin-bottom:4px}
+input[type=number],select{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700}
+.b-syn{background:var(--bad);color:var(--bl)}.b-ok{background:rgba(46,204,113,.15);color:var(--g)}
+.b-op{background:var(--warn);color:var(--wl)}.b-info{background:rgba(59,130,246,.18);color:#7cb3ff}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px}
+.kpi .val{font-size:1.55rem;font-weight:800;color:var(--g);line-height:1.2}
+.kpi .lbl{font-size:.76rem;color:var(--mut)}
+.bar{position:relative;height:10px;background:var(--line);border-radius:6px;margin:8px 0 4px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;background:var(--g);opacity:.35}.bar b{position:absolute;top:-2px;width:4px;height:14px;background:var(--g)}
+.trace{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;background:#0a110d;border:1px solid var(--line);border-radius:8px;padding:10px;line-height:1.6}
+.trace .st{color:var(--g);font-weight:700}.trace .gd{color:var(--wl);font-weight:700}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}tr.best td{font-weight:700;background:rgba(46,204,113,.12)}
+.poolbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}
+.poolbar span{display:block;height:100%;background:var(--g);transition:width .3s}
+.audit{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;background:#0a110d;border:1px solid var(--line);padding:9px;border-radius:8px;margin-top:8px}
+.mut{color:var(--mut);font-size:.82rem}.ok{color:var(--g);font-weight:700}.err{color:var(--bl);font-weight:700}
+ul{margin:6px 0;padding-left:18px;font-size:.86rem}
+details summary{cursor:pointer;font-weight:700}
+a{color:#7cb3ff}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MandiMitra <span class="pill">Bounded Agentic AI</span> <span class="pill">Kolar Pilot</span></h1>
+  <div class="mut">Left: Farmer's ₹1,000 Phone Call · Right: Kisan Mitra &amp; Judge X-Ray Console</div>
+</header>
+<div class="notice"><b>Demo only.</b> Prices are synthetic unless the badge says otherwise. Directory contacts and bookings are unverified simulations; nothing is stored or sent externally.</div>
+
+<div class="layout">
+  <!-- LEFT: FARMER FEATURE PHONE -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="speaker"></div>
+      <div class="screen">
+        <div>
+          <div class="sbar"><span>2G · KOLAR</span><span id="callTimer">IDLE</span><span>BAT 84%</span></div>
+          <div class="call-box">
+            <div class="call-status" id="callState">Give a Missed Call</div>
+            <div class="wave" id="wave"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="transcript" id="phoneText">Farmer never opens a browser. Tap <b>Missed Call</b> below to start a 2G voice callback.</div>
+        </div>
+        <div id="phoneSms" class="sms-box" style="display:none"></div>
+      </div>
+
+      <div class="call-actions">
+        <button id="btnCall" class="btn" type="button">Missed Call</button>
+        <button id="btnReplay" class="btn blue" type="button" disabled>Replay Voice</button>
+      </div>
+
+      <div class="keypad" id="langPad">
+        <button class="kbtn" data-lang="hi" type="button">1 · हिंदी</button>
+        <button class="kbtn active" data-lang="en" type="button">2 · English</button>
+        <button class="kbtn" data-lang="kn" type="button">3 · ಕನ್ನಡ</button>
+        <button class="kbtn" data-lang="ta" type="button">4 · தமிழ்</button>
+      </div>
+
+      <div class="phone-input">
+        <textarea id="text" rows="2" placeholder="Farmer speaks: tomato 120 crates 3 days Kolar"></textarea>
+        <div class="chips" id="chips"></div>
+        <div class="call-actions" style="margin-top:8px">
+          <button id="mic" class="btn blue" type="button">Speak (Mic)</button>
+          <button id="go" class="btn" type="button">Send Voice</button>
+        </div>
+        <div class="mut" id="micnote" style="margin-top:4px;font-size:.74rem"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: KISAN MITRA & AGENT X-RAY -->
+  <div>
+    <div class="card">
+      <h2>
+        <span>Farmer Context &amp; Session Controls (Kisan Mitra View)</span>
+        <button id="reset" class="btn ghost" type="button" style="padding:5px 10px;font-size:.78rem">New Farmer Session</button>
+      </h2>
+      <div class="row">
+        <div><label for="quote">Local Trader Quote (₹/quintal, optional)</label><input id="quote" type="number" min="1" placeholder="e.g. 1200"></div>
+        <div><label for="debt">Trader Advance / Debt (₹, optional)</label><input id="debt" type="number" min="0" placeholder="e.g. 20000"></div>
+      </div>
+    </div>
+
+    <div id="xray">
+      <div class="card">
+        <h2>Agent X-Ray &amp; Decision Engine</h2>
+        <p class="mut">Start a <b>Missed Call</b> on the farmer's phone or click a sample voice utterance on the left to watch the bounded AI agent plan, recall case memory, run seasonal price forecasts, and enforce human-in-the-loop booking guardrails.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Kolar Public Directory (Unverified Reference Contacts)</summary>
+        <p class="mut" style="margin:6px 0">Public listings, not verified partners. Call to verify before relying on any of them.</p>
+        <div id="contacts" class="mut">Loading…</div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+
+const EX={
+  en:['tomato 120 crates 3 days Kolar','tomato 30 quintals','Kolar','onion 20 quintals Malur'],
+  hi:['टमाटर 30 क्विंटल 3 दिन कोलार'],
+  kn:['ಟೊಮೇಟೊ 30 ಕ್ವಿಂಟಾಲ್ 3 ದಿನ ಕೋಲಾರ'],
+  ta:['என்னிடம் ௩௦ குவிண்டால் தக்காளி இருக்கு. ௩ நாளில் அறுவடை செய்யப் போறேன். நான் கோலாரில் இருக்கேன்.']
+};
+const SR={en:'en-IN',hi:'hi-IN',kn:'kn-IN',ta:'ta-IN'};
+
+let currentLang='en';
+let lastReply='';
+let last=null;
+let sessionId='call-'+Math.random().toString(36).slice(2,7);
+let callSeconds=0, timerHandle=null, audioPlayer=null;
+
+function startCallTimer(){
+  if(timerHandle) return;
+  $('callState').textContent='Callback Connected';
+  $('btnCall').textContent='End Call';
+  $('btnCall').classList.add('red');
+  timerHandle=setInterval(()=>{
+    callSeconds++;
+    const m=String(Math.floor(callSeconds/60)).padStart(2,'0');
+    const s=String(callSeconds%60).padStart(2,'0');
+    $('callTimer').textContent=m+':'+s;
+  },1000);
+}
+
+function endCall(){
+  if(timerHandle){ clearInterval(timerHandle); timerHandle=null; }
+  if(audioPlayer){ audioPlayer.pause(); audioPlayer=null; }
+  callSeconds=0;
+  $('callTimer').textContent='IDLE';
+  $('callState').textContent='Call Ended';
+  $('wave').classList.remove('on');
+  $('btnCall').textContent='Missed Call';
+  $('btnCall').classList.remove('red');
+}
+
+$('btnCall').onclick=()=>{
+  if(timerHandle){ endCall(); return; }
+  startCallTimer();
+  $('phoneText').innerHTML='<b>MandiMitra IVR:</b> Callback connected. Select language (1–4) and speak your crop, quantity, and town.';
+};
+
+function detectScriptLang(text, fallback){
+  if(/[\u0b80-\u0bff]/.test(text)) return 'ta';
+  if(/[\u0c80-\u0cff]/.test(text)) return 'kn';
+  if(/[\u0900-\u097f]/.test(text)) return 'hi';
+  return fallback||'en';
+}
+
+function speak(text, lang){
+  if(!text) return;
+  lastReply=text;
+  $('btnReplay').disabled=false;
+  const actualLang=detectScriptLang(text, lang);
+  if(audioPlayer){ audioPlayer.pause(); audioPlayer=null; }
+  $('wave').classList.add('on');
+  const url='/demo/api/tts?lang='+encodeURIComponent(actualLang)+'&text='+encodeURIComponent(text);
+  audioPlayer=new Audio(url);
+  audioPlayer.onended=()=>$('wave').classList.remove('on');
+  audioPlayer.onerror=()=>$('wave').classList.remove('on');
+  audioPlayer.play().catch(()=>{
+    $('wave').classList.remove('on');
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=SR[actualLang]||'en-IN';
+    window.speechSynthesis.speak(u);
+  });
+}
+$('btnReplay').onclick=()=>speak(lastReply, currentLang);
+
+function renderChips(){
+  $('chips').innerHTML=EX[currentLang].map((t,i)=>`<button type="button" data-i="${i}">${esc(t.length>30?t.slice(0,28)+'…':t)}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    $('text').value=EX[currentLang][b.dataset.i];
+    go();
+  });
+}
+
+$('langPad').querySelectorAll('.kbtn').forEach(btn=>{
+  btn.onclick=()=>{
+    $('langPad').querySelectorAll('.kbtn').forEach(x=>x.classList.remove('active'));
+    btn.classList.add('active');
+    currentLang=btn.dataset.lang;
+    renderChips();
+  };
+});
+renderChips();
+
+$('reset').onclick=()=>{
+  sessionId='call-'+Math.random().toString(36).slice(2,7);
+  $('text').value=''; $('quote').value=''; $('debt').value='';
+  $('phoneSms').style.display='none';
+  $('phoneText').innerHTML='New farmer session started (<code>'+esc(sessionId)+'</code>).';
+  $('xray').innerHTML='<div class="card"><h2>Agent X-Ray</h2><p class="mut">Session reset. Ready for next farmer call.</p></div>';
+};
+
+const SRCBADGE=s=>s==='synthetic_demo'?['b-syn','Synthetic demo prices']:s==='data_gov_api'?['b-ok','Official data.gov.in feed']:s==='operator_csv'?['b-op','Imported CSV']:['b-syn','Source unknown'];
+
+async function go(){
+  if(!$('text').value.trim()) return;
+  startCallTimer();
+  $('go').disabled=true;
+  $('phoneText').textContent='Listening & computing take-home prices…';
+  try{
+    const q=parseFloat($('quote').value);
+    const d=parseFloat($('debt').value);
+    const r=await fetch('/demo/api/advice',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        text:$('text').value,
+        language:currentLang,
+        trader_quote:q>0?q:null,
+        debt:d>0?d:null,
+        session_id:sessionId
+      })
+    });
+    const j=await r.json();
+    if(!r.ok) throw new Error(j.detail||'Request failed');
+    last=j;
+    render(j);
+  }catch(e){
+    $('phoneText').innerHTML='<span class="err">'+esc(e.message)+'</span>';
+  }
+  $('go').disabled=false;
+}
+
+function render(j){
+  $('phoneText').innerHTML='<b>MandiMitra:</b> '+esc(j.reply);
+  speak(j.reply, currentLang);
+
+  if(j.sms_fallback){
+    $('phoneSms').style.display='block';
+    $('phoneSms').textContent='[2G SMS RECEIVED]\n'+j.sms_fallback;
+  }else{
+    $('phoneSms').style.display='none';
+  }
+
+  const traceHtml=(j.agent_trace&&j.agent_trace.length)?`
+    <div class="card">
+      <h2><span>Agent Reasoning &amp; Tool Trace</span><span class="badge b-info">${j.agent_trace.length} steps · ${esc(sessionId)}</span></h2>
+      <div class="trace">${j.agent_trace.map(s=>{
+        const cls=s.step.startsWith('guardrail')?'gd':'st';
+        return `[${esc(s.t)}] <span class="${cls}">${esc(s.step)}</span> (${esc(s.status)}) — ${esc(s.detail)}`;
+      }).join('<br>')}</div>
+    </div>`:'';
+
+  if(j.needs_more_info){
+    $('xray').innerHTML=traceHtml+`
+      <div class="card">
+        <h2>Multi-Turn Case Memory Active</h2>
+        <p>${esc(j.reply)}</p>
+        <p class="mut">Saved in memory for this call: <code>${esc(JSON.stringify(j.case_memory||{}))}</code>. Send the missing detail (e.g. <b>Kolar</b>) to complete the plan.</p>
+      </div>`;
+    return;
+  }
+
+  const b=j.best, rec=j.recommendation, [cls,lbl]=SRCBADGE((j.price_data||{}).source);
+  const lo=b.net_lo, hi=b.net_hi, mid=b.net_mid, span=Math.max(hi-lo,1);
+  const act=rec.action!=='sell_local';
+  const hon=j.forecast_honesty||{};
+  const honBadge=hon.hit_rate_pct!=null?`<span class="badge b-info">Forecast honesty: ${hon.hit_rate_pct}% (${hon.hits}/${hon.tested}d)</span>`:'';
+
+  const rows=j.options.map(o=>`<tr class="${o.mandi===b.mandi&&o.hold_days===b.hold_days&&o.kind===b.kind?'best':''}">
+    <td>${esc(o.kind==='sell_local'?'Local trader':o.mandi+(o.hold_days?` (+${o.hold_days}d)`:''))}</td>
+    <td>${rs(o.price_mid)}</td><td>${rs(o.transport)}</td><td>${rs(o.fee)}</td><td>${o.shrink_pct}%</td><td>${rs(o.storage)}</td>
+    <td>${rs(o.net_lo)}–${rs(o.net_hi)}</td><td>${rs(o.net_mid)}</td></tr>`).join('');
+
+  const debtCard=j.debt?`
+    <div class="card">
+      <h2>Debt-Aware Cash in Hand (After ${rs(j.debt.owed)} Trader Advance)</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">If sold to local trader</div><div class="val" style="color:var(--fg)">${rs(j.debt.local_left_mid)}</div><div class="lbl">Conservative low: ${rs(j.debt.local_left_lo)}</div></div>
+        <div class="kpi"><div class="lbl">With MandiMitra (${esc(b.mandi)})</div><div class="val">${rs(j.debt.best_left_mid)}</div><div class="lbl">Conservative low: ${rs(j.debt.best_left_lo)}</div></div>
+      </div>
+      <p class="mut" style="margin:0">${esc(j.debt.note)}</p>
+    </div>`:'';
+
+  $('xray').innerHTML=`
+    <div class="card">
+      <h2><span>Decision &amp; Take-Home Economics</span><span class="badges"><span class="badge ${cls}">${esc(lbl)}</span>${honBadge}</span></h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">Expected take-home / quintal</div><div class="val">${rs(mid)}</div><div class="lbl">Range ${rs(lo)} – ${rs(hi)}</div></div>
+        <div class="kpi"><div class="lbl">Action (${esc(rec.confidence)})</div><div class="val" style="font-size:1.25rem;text-transform:uppercase">${esc(rec.action.replace('_',' '))}</div><div class="lbl">${act?`+${rs(rec.gain_on_lot)} (+${rec.gain_pct}%) on ${j.qty}q lot`:'Local quote is competitive'}</div></div>
+      </div>
+      <div class="bar"><i style="left:0;right:0"></i><b style="left:${Math.min(98,Math.max(0,(mid-lo)/span*100))}%"></b></div>
+      <div class="tbl" style="margin-top:10px"><table><tr><th>Option<th>Price<th>Truck<th>Fee<th>Shrink<th>Storage<th>Take-home range<th>Mid</tr>${rows}</table></div>
+      <ul>${(j.why||[]).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+    </div>
+
+    ${debtCard}
+    ${traceHtml}
+
+    <div class="card">
+      <h2>Human-in-the-Loop Execution &amp; Shared Truck Pool (Simulation)</h2>
+      <p class="mut" style="margin:0 0 10px">External bookings and bank data-sharing are hard-blocked until the farmer explicitly confirms on the call.</p>
+      <div class="row">
+        <div>
+          <label for="kind">Action to execute</label>
+          <select id="kind"><option value="truck">Shared truck seat</option><option value="storage">Cold storage slot</option><option value="buyer_callback">Buyer call-back</option><option value="loan_lead">Warehouse-receipt loan lead</option></select>
+        </div>
+        <div><button class="btn blue" id="book" type="button" style="width:100%">Execute Action</button></div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem">
+        <label style="display:flex;align-items:center;gap:6px;color:var(--fg);margin:0"><input type="checkbox" id="yes"> Farmer said <b>YES</b> (or pressed 1)</label>
+        <label style="display:flex;align-items:center;gap:6px;color:var(--fg);margin:0"><input type="checkbox" id="consent"> Explicit consent to share data with lender</label>
+      </div>
+      <div id="simout" role="status" style="margin-top:10px"></div>
+    </div>`;
+
+  $('book').onclick=async()=>{
+    const so=$('simout'); so.innerHTML='';
+    const r=await fetch('/demo/api/simulate-booking',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        kind:$('kind').value,
+        action:rec.action,
+        qty:j.qty||10,
+        mandi:b.mandi||'Yeshwanthpur',
+        has_storage:!!b.storage_name,
+        confirmed:$('yes').checked,
+        data_consent:$('consent').checked
+      })
+    });
+    const k=await r.json();
+    if(!r.ok){
+      so.innerHTML='<span class="err">Guardrail Blocked:</span> '+esc(k.detail||'error');
+      return;
+    }
+    let extra='';
+    if(k.pool){
+      extra=`<div class="kpi" style="margin-top:8px">
+        <b>Shared Truck Pool → ${esc(k.pool.mandi)}</b> (${k.pool.pooled_quintals} / ${k.pool.target_quintals} quintals · <span class="ok">${esc(k.status.toUpperCase())}</span>)
+        <div class="poolbar"><span style="width:${k.pool.fill_pct}%"></span></div>
+        <div class="lbl">Existing village lots: ${k.pool.existing_quintals}q + This farmer: ${k.pool.added_quintals}q</div>
+      </div>`;
+    }
+    if(k.consent_receipt){
+      extra=`<div class="audit"><b>Consent Audit Token (DPDP-aligned)</b><br>purpose: ${esc(k.consent_receipt.purpose)}<br>shared_with: ${esc(k.consent_receipt.shared_with)}<br>trader_access: ${esc(k.consent_receipt.trader_access)}<br>timestamp_utc: ${esc(k.consent_receipt.timestamp_utc)}</div>`;
+    }
+    so.innerHTML='<span class="ok">'+esc(k.status.toUpperCase())+'</span> — '+esc(k.message)+extra;
+  };
+}
+
+async function loadContacts(){
+  try{
+    const r=await fetch('/demo/api/contacts'); const j=await r.json(); if(!r.ok) throw 0;
+    $('contacts').innerHTML=j.contacts.map(c=>`<div style="padding:7px 0;border-bottom:1px solid var(--line)"><b>${esc(c.name)}</b> <span class="badge b-op">${esc(c.type.replace('_',' '))}</span><br>${esc(c.address||'')}${c.phone?' · Tel: '+esc(c.phone):''}</div>`).join('');
+  }catch(e){ $('contacts').textContent='Directory unavailable.'; }
+}
+loadContacts();
+
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SRC){ $('mic').disabled=true; $('micnote').textContent='Use Chrome/Edge for mic input, or tap any sample below.'; }
+else $('mic').onclick=()=>{
+  startCallTimer();
+  const r=new SRC(); r.lang=SR[currentLang];
+  r.onresult=e=>{$('text').value=e.results[0][0].transcript; go();};
+  r.onerror=()=>{$('micnote').textContent='Mic error—tap a sample utterance or type.'};
+  r.start(); $('micnote').textContent='Listening ('+SR[currentLang]+')…';
+};
+$('go').onclick=go;
+</script>
+</body>
+</html>

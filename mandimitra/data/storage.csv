@@ -1,0 +1,5 @@
+partner_id,name,address,contact_person,contact_phone,facility_type,supported_crops,lat,lon,cold,cost_per_q_day,capacity_q,available_q,verification_status,verification_date,last_availability_check,notes,verified
+ST-KLR-01,Kolar APMC Cold Store,APMC Yard Kolar,Unassigned,,cold_storage,tomato|onion|potato|chilli,13.1410,78.1350,1,18,5000,0,directory_listed,,,Directory listing only — requires field verification and live capacity check,1
+ST-NRS-02,Narasapura Agro Cold Hub,Narasapura Industrial Area Kolar,Unassigned,,cold_storage,tomato|potato|chilli,13.1480,78.0120,1,22,4000,0,directory_listed,,,Directory listing only — requires field verification and live capacity check,1
+ST-MLR-03,Malur FPO Dry Warehouse,Malur APMC Road,Unassigned,,dry_warehouse,onion|potato,13.0110,77.9450,0,8,3000,0,directory_listed,,,Directory listing only — dry storage unsuitable for fresh tomatoes,1
+ST-CNT-04,Chintamani Farmer Cold Store,Chintamani Mandi Road,Unassigned,,cold_storage,tomato|onion|potato|chilli,13.3950,78.0620,1,16,3500,0,directory_listed,,,Directory listing only — requires field verification and live capacity check,1

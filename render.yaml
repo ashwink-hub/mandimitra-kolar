@@ -1,0 +1,13 @@
+# Free-tier host blueprint. DB is ephemeral: the app re-seeds synthetic prices on every start (demo mode).
+services:
+  - type: web
+    name: mandimitra-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - {key: MM_ENV, value: prod}
+      - {key: MM_DEMO_MODE, value: "true"}
+      - {key: MM_API_KEY, generateValue: true}
+      - {key: MM_SALT, generateValue: true}
+      - {key: MM_FORWARDED_ALLOW_IPS, value: "*"}
