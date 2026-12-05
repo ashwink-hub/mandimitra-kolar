@@ -215,17 +215,39 @@ def demo_book(b: DemoBookIn, request: Request):
             "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
     return out
+_NEURAL_VOICES = {
+    "ta": "ta-IN-PallaviNeural",
+    "kn": "kn-IN-SapnaNeural",
+    "hi": "hi-IN-SwaraNeural",
+    "en": "en-IN-NeerjaNeural",
+}
+
+
 @app.get("/demo/api/tts")
-def demo_tts(request: Request, text: str = Query(..., min_length=1, max_length=600), lang: Lang = "en"):
-    """Generates natural MP3 speech in English, Hindi, Kannada, or Tamil (works even without OS voice packs)."""
+async def demo_tts(request: Request, text: str = Query(..., min_length=1, max_length=600), lang: Lang = "en"):
+    """Generates natural neural MP3 speech (Edge Neural TTS) with automatic gTTS fallback."""
     _demo_guard(request)
     from io import BytesIO
+
+    try:
+        import edge_tts
+
+        voice = _NEURAL_VOICES.get(lang, "en-IN-NeerjaNeural")
+        comm = edge_tts.Communicate(text=text, voice=voice, rate="-4%")
+        audio = bytearray()
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                audio.extend(chunk["data"])
+        if audio:
+            return Response(bytes(audio), media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+    except Exception:
+        pass
+
     from gtts import gTTS
 
     buf = BytesIO()
     gTTS(text=text, lang=lang, tld="co.in").write_to_fp(buf)
     return Response(buf.getvalue(), media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
-
 @app.post("/v1/advice", dependencies=[Depends(auth)])
 def advice(b: AdviceIn):
     if not config.advice_enabled():
