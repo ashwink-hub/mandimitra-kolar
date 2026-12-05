@@ -421,14 +421,23 @@ async function loadContacts(){
     $('contacts').innerHTML=j.contacts.map(c=>`<div style="padding:7px 0;border-bottom:1px solid var(--line)"><b>${esc(c.name)}</b> <span class="badge b-op">${esc(c.type.replace('_',' '))}</span><br>${esc(c.address||'')}${c.phone?' · Tel: '+esc(c.phone):''}</div>`).join('');
   }catch(e){ $('contacts').textContent='Directory unavailable.'; }
 }
-loadContacts();
-
-const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SRC){ $('mic').disabled=true; $('micnote').textContent='Use Chrome/Edge for mic input, or tap any sample below.'; }
 else $('mic').onclick=()=>{
   startCallTimer();
-  const r=new SRC(); r.lang=SR[currentLang];
-  r.onresult=e=>{$('text').value=e.results[0][0].transcript; go();};
+  const r=new SRC();
+  r.lang=SR[currentLang];
+  r.interimResults=false;
+  r.maxAlternatives=1;
+  r.onresult=e=>{
+    const spoken=e.results[0][0].transcript;
+    $('text').value=spoken;
+    $('micnote').textContent='Heard: "'+spoken+'" — Processing…';
+    try{ r.stop(); }catch(_){}
+    setTimeout(()=>go(), 120);
+  };
+  r.onerror=ev=>{$('micnote').textContent='Mic error ('+ev.error+') — tap Send Voice or a sample.'};
+  r.start();
+  $('micnote').textContent='Listening ('+SR[currentLang]+')…';
+};  r.onresult=e=>{$('text').value=e.results[0][0].transcript; go();};
   r.onerror=()=>{$('micnote').textContent='Mic error—tap a sample utterance or type.'};
   r.start(); $('micnote').textContent='Listening ('+SR[currentLang]+')…';
 };
