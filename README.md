@@ -7,6 +7,8 @@
 [![Telephony Bridge](https://img.shields.io/badge/Exotel%20Bridge-Live%20WebSocket-0ea5e9?style=for-the-badge)](https://mandimitra-exotel-bridge.onrender.com/healthz)
 [![Language](https://img.shields.io/badge/Voice%20AI-Tamil%20First-f59e0b?style=for-the-badge)](#live-multi-turn-tamil-voice-flow)
 
+🎥 **[Watch the End-to-End Tamil Voice Demo Video (Google Drive)](https://drive.google.com/file/d/1geSAod2H7rhyq76w-cPJSfIaGQNC34rh/view?usp=sharing)**
+
 ---
 
 ## ⚡ Why This Matters (The Business Thesis)
