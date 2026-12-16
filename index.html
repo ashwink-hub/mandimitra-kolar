@@ -1,5 +1,4 @@
-$html = @'
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,72 +7,82 @@ $html = @'
   <style>
     :root {
       --bg: #07110d;
-      --card: #0f1f18;
-      --card-2: #152920;
-      --border: #234234;
+      --card: #0e1e17;
+      --card-2: #14281f;
+      --border: #224032;
       --accent: #22c55e;
       --accent-dark: #15803d;
       --amber: #f59e0b;
       --text: #f0fdf4;
       --muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: radial-gradient(circle at top, #102a1f 0%, var(--bg) 70%);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 100%;
+    }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, #102a1f 0%, var(--bg) 75%);
       color: var(--text);
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 12px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 10px;
     }
     .phone-shell {
       width: 100%;
-      max-width: 430px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 18px 16px 22px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      border-radius: 22px;
+      padding: 14px 12px 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
     }
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
+      white-space: nowrap;
     }
     .pill {
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.35);
       color: #4ade80;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     .lang-bar {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
     }
     .lang-btn {
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 8px 4px;
-      border-radius: 12px;
-      font-size: 0.8rem;
+      padding: 7px 2px;
+      border-radius: 10px;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
+      text-align: center;
     }
     .lang-btn.active {
       background: rgba(34, 197, 94, 0.18);
@@ -83,33 +92,32 @@ $html = @'
     .call-card {
       background: linear-gradient(160deg, #132a20 0%, #0b1913 100%);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px 14px;
+      border-radius: 18px;
+      padding: 14px 10px;
       text-align: center;
-      position: relative;
     }
     .status-line {
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #4ade80;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       font-weight: 700;
+      word-break: break-word;
     }
     .wave {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 5px;
-      height: 34px;
-      margin: 8px 0;
+      gap: 4px;
+      height: 26px;
+      margin: 4px 0 8px;
     }
     .wave span {
-      width: 5px;
-      height: 10px;
+      width: 4px;
+      height: 8px;
       background: var(--accent);
       border-radius: 99px;
-      transition: 0.2s;
     }
     .wave.speaking span, .wave.listening span {
       animation: bounce 0.7s infinite ease-in-out;
@@ -119,177 +127,177 @@ $html = @'
     .wave span:nth-child(4) { animation-delay: 0.3s; }
     .wave span:nth-child(5) { animation-delay: 0.15s; }
     @keyframes bounce {
-      0%, 100% { height: 8px; opacity: 0.5; }
-      50% { height: 30px; opacity: 1; }
+      0%, 100% { height: 7px; opacity: 0.5; }
+      50% { height: 24px; opacity: 1; }
     }
     .mic-btn {
-      margin-top: 8px;
       width: 100%;
-      padding: 14px;
+      padding: 12px 10px;
       border: none;
-      border-radius: 16px;
+      border-radius: 14px;
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #03150a;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.92rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
     }
     .mic-btn.listening {
       background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
     }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .metric {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 4px;
+      text-align: center;
+    }
+    .metric .k { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; }
+    .metric .v { font-size: 0.78rem; font-weight: 700; color: #4ade80; margin-top: 2px; }
     .presets-label {
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
     .presets {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
     .preset-btn {
+      width: 100%;
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--text);
       text-align: left;
-      padding: 10px 12px;
-      border-radius: 13px;
-      font-size: 0.83rem;
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 0.79rem;
       line-height: 1.35;
       cursor: pointer;
+      overflow-wrap: anywhere;
     }
-    .preset-btn:active { transform: scale(0.99); border-color: var(--accent); }
     .preset-tag {
       display: inline-block;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       color: var(--amber);
-      margin-right: 6px;
+      margin-right: 5px;
       text-transform: uppercase;
     }
     .chat-box {
       background: #09140f;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
-      max-height: 250px;
+      border-radius: 14px;
+      padding: 10px;
+      max-height: 210px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .msg {
-      padding: 10px 12px;
-      border-radius: 14px;
-      font-size: 0.86rem;
-      line-height: 1.45;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
     }
     .msg.farmer {
       background: #173326;
       border: 1px solid #26523e;
       align-self: flex-end;
-      max-width: 88%;
+      max-width: 90%;
     }
     .msg.agent {
       background: #111f26;
       border: 1px solid #223b47;
       align-self: flex-start;
-      max-width: 94%;
+      max-width: 95%;
     }
     .msg-role {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
       opacity: 0.75;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       text-transform: uppercase;
     }
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-    .metric {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      text-align: center;
-    }
-    .metric .k { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; }
-    .metric .v { font-size: 0.86rem; font-weight: 700; color: #4ade80; margin-top: 2px; }
     .footer-note {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.72rem;
+      gap: 6px;
+      font-size: 0.68rem;
       color: var(--muted);
     }
     .reset-link {
       color: #4ade80;
       background: none;
       border: none;
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.7rem;
+      font-weight: 700;
       cursor: pointer;
       text-decoration: underline;
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
-  <div class="phone-shell">
-    <div class="topbar">
-      <div class="brand">🌾 MandiMitra</div>
-      <div class="pill">Kolar Live • Voice AI</div>
-    </div>
-
-    <div class="lang-bar">
-      <button class="lang-btn active" data-lang="en" onclick="setLang('en')">English</button>
-      <button class="lang-btn" data-lang="ta" onclick="setLang('ta')">தமிழ்</button>
-      <button class="lang-btn" data-lang="kn" onclick="setLang('kn')">ಕನ್ನಡ</button>
-      <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
-    </div>
-
-    <div class="call-card">
-      <div class="status-line" id="statusText">● Ready — Kolar Mandi Voice Assistant</div>
-      <div class="wave" id="waveAnim">
-        <span></span><span></span><span></span><span></span><span></span>
+  <div class="wrap">
+    <div class="phone-shell">
+      <div class="topbar">
+        <div class="brand">🌾 MandiMitra</div>
+        <div class="pill" id="connPill">n8n + Neon Ready</div>
       </div>
-      <button class="mic-btn" id="micBtn" onclick="toggleMic()">
-        🎙️ Tap &amp; Speak to MandiMitra
-      </button>
-    </div>
 
-    <div class="metrics">
-      <div class="metric">
-        <div class="k">Kolar Tomato</div>
-        <div class="v" id="mRate">₹3–₹20/kg</div>
+      <div class="lang-bar">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" data-lang="ta" onclick="setLang('ta')">தமிழ்</button>
+        <button class="lang-btn" data-lang="kn" onclick="setLang('kn')">ಕನ್ನಡ</button>
+        <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
       </div>
-      <div class="metric">
-        <div class="k">Net Advantage</div>
-        <div class="v" id="mNet">+₹510 Net</div>
+
+      <div class="call-card">
+        <div class="status-line" id="statusText">● Ready — Kolar Voice AI</div>
+        <div class="wave" id="waveAnim">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <button class="mic-btn" id="micBtn" onclick="toggleMic()">
+          🎙️ Tap &amp; Speak
+        </button>
       </div>
-      <div class="metric">
-        <div class="k">Consent Gate</div>
-        <div class="v" id="mConsent">Protected</div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="k">Kolar Tomato</div>
+          <div class="v">₹3–₹20/kg</div>
+        </div>
+        <div class="metric">
+          <div class="k">Net Profit</div>
+          <div class="v">+₹510 Net</div>
+        </div>
+        <div class="metric">
+          <div class="k">Consent Gate</div>
+          <div class="v" id="mConsent">Protected</div>
+        </div>
       </div>
-    </div>
 
-    <div class="presets-label">3-Turn Demo Flow (Tap or Speak)</div>
-    <div class="presets" id="presetContainer"></div>
+      <div class="presets-label">3-Turn Demo Flow (Tap or Speak)</div>
+      <div class="presets" id="presetContainer"></div>
 
-    <div class="chat-box" id="chatBox"></div>
+      <div class="chat-box" id="chatBox"></div>
 
-    <div class="footer-note">
-      <span>n8n Agent + Neon Memory + TTS</span>
-      <button class="reset-link" onclick="resetSession()">New Farmer Session</button>
+      <div class="footer-note">
+        <span id="sourceLabel">Live n8n + Render TTS</span>
+        <button class="reset-link" onclick="resetSession()">New Session</button>
+      </div>
     </div>
   </div>
 
@@ -333,7 +341,7 @@ $html = @'
         b.classList.toggle("active", b.dataset.lang === lang);
       });
       renderPresets();
-      setStatus(`● Language switched to ${lang.toUpperCase()} — Ready`);
+      setStatus(`● Mode: ${lang.toUpperCase()} — Ready`);
     }
 
     function renderPresets() {
@@ -347,8 +355,7 @@ $html = @'
 
     function setStatus(text, mode = "") {
       document.getElementById("statusText").textContent = text;
-      const wave = document.getElementById("waveAnim");
-      wave.className = "wave " + mode;
+      document.getElementById("waveAnim").className = "wave " + mode;
     }
 
     function appendMessage(role, text) {
@@ -364,23 +371,32 @@ $html = @'
       sessionId = "mobile-demo-" + Date.now();
       document.getElementById("chatBox").innerHTML = "";
       document.getElementById("mConsent").textContent = "Protected";
-      setStatus("● New Farmer Session Started");
+      document.getElementById("connPill").textContent = "n8n + Neon Ready";
+      setStatus("● New Session Started");
     }
 
     async function sendFarmerQuery(presetIdx) {
-      const text = PRESETS[currentLang][presetIdx].text;
-      await handleQuery(text);
+      await handleQuery(PRESETS[currentLang][presetIdx].text);
+    }
+
+    function extractReply(data) {
+      if (!data) return "";
+      if (typeof data === "string") return data;
+      const item = Array.isArray(data) ? data[0] : data;
+      return item?.reply || item?.output || item?.text || item?.response || item?.message || "";
     }
 
     async function handleQuery(text) {
       appendMessage("farmer", text);
-      setStatus("● Consulting Kolar Mandi & Net-Profit Engine...", "listening");
+      setStatus("● Calling n8n Agent...", "listening");
 
       if (/book|முன்பதிவு|ಬುಕ್|बुक|yes|ஆம்|ಹೌದು|हाँ/i.test(text)) {
         document.getElementById("mConsent").textContent = "Confirmed ✓";
       }
 
       let reply = "";
+      let fromLiveN8n = false;
+
       try {
         const res = await fetch(N8N_WEBHOOK, {
           method: "POST",
@@ -391,37 +407,45 @@ $html = @'
             language: currentLang
           })
         });
-        const data = await res.json();
-        reply = data.reply || data.output || data.text || (Array.isArray(data) && data[0]?.reply) || "";
+        const raw = await res.text();
+        let parsed = raw;
+        try { parsed = JSON.parse(raw); } catch (_) {}
+        reply = extractReply(parsed);
+        if (reply) fromLiveN8n = true;
       } catch (e) {
         reply = "";
       }
 
       if (!reply) {
         reply = fallbackReply(text, currentLang);
+        document.getElementById("connPill").textContent = "Fallback Mode";
+        document.getElementById("sourceLabel").textContent = "Local Fallback (n8n timeout/CORS)";
+      } else {
+        document.getElementById("connPill").textContent = "Live n8n ✓";
+        document.getElementById("sourceLabel").textContent = "Live n8n + Neon Memory";
       }
 
       appendMessage("agent", reply);
-      speakReply(reply, currentLang);
+      speakReply(reply, currentLang, fromLiveN8n);
     }
 
     function fallbackReply(text, lang) {
       const isTurn3 = /book|முன்பதிவு|ಬುಕ್|बुक|yes|ஆம்|ಹೌದು|हाँ/i.test(text);
-      const isTurn2 = /12|16|profit|லாபம்|ಲಾಭ|फायदा|முनाफा/i.test(text);
+      const isTurn2 = /12|16|profit|லாபம்|ಲಾಭ|फायदा/i.test(text);
 
       if (lang === "ta") {
-        if (isTurn3) return "உங்கள் 300 கிலோ தக்காளிக்கு வேறு சந்தைக்குச் செல்ல லாரி முன்பதிவு செய்யப்பட்டுள்ளது. (இது ஒரு டெமோ சோதனையாகும்).";
-        if (isTurn2) return "உள்ளூர் வியாபாரி கிலோ ₹12 கொடுத்தால் ₹3,600 கிடைக்கும். வேறு சந்தையில் கிலோ ₹16 விற்றால் போக்குவரத்து செலவு போக சுமார் ₹4,110 கிடைக்கும்; அதாவது ₹510 லாபம் அதிகம். லாரி முன்பதிவு செய்ய வேண்டுமா? (ஆம் / இல்லை)";
+        if (isTurn3) return "உங்கள் 300 கிலோ தக்காளிக்கு வேறு சந்தைக்குச் செல்ல லாரி முன்பதிவு செய்யப்பட்டுள்ளது. (டெமோ சோதனை).";
+        if (isTurn2) return "உள்ளூர் வியாபாரி கிலோ ₹12 கொடுத்தால் ₹3,600 கிடைக்கும். வேறு சந்தையில் கிலோ ₹16 விற்றால் சுமார் ₹4,110 கிடைக்கும்; அதாவது ₹510 லாபம் அதிகம். முன்பதிவு செய்ய வேண்டுமா? (ஆம் / இல்லை)";
         return "கோலார் சந்தையில் இன்று தக்காளி விலை கிலோ ₹3 முதல் ₹20 வரை உள்ளது; சராசரி விலை கிலோ ₹10 ஆகும்.";
       }
       if (lang === "kn") {
-        if (isTurn3) return "ನಿಮ್ಮ 300 ಕೆಜಿ ಟೊಮೆಟೊ ಸಾಗಿಸಲು ಲಾರಿ ಬುಕ್ ಮಾಡಲಾಗಿದೆ. (ಇದು ಡೆಮೊ ಸಿಮ್ಯುಲೇಶನ್ ಆಗಿದೆ).";
-        if (isTurn2) return "ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಿ ₹12/ಕೆಜಿ ನೀಡಿದರೆ ₹3,600 ಸಿಗುತ್ತದೆ. ಬೇರೆ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ₹16/ಕೆಜಿ ಮಾರಿದರೆ ಸಾರಿಗೆ ವೆಚ್ಚ ಕಳೆದು ಸುಮಾರು ₹4,110 ನಿವ್ವಳ ಲಾಭ ಸಿಗುತ್ತದೆ (+₹510 ಹೆಚ್ಚು). ಲಾರಿ ಬುಕ್ ಮಾಡಬೇಕೇ? (ಹೌದು / ಇಲ್ಲ)";
+        if (isTurn3) return "ನಿಮ್ಮ 300 ಕೆಜಿ ಟೊಮೆಟೊ ಸಾಗಿಸಲು ಲಾರಿ ಬುಕ್ ಮಾಡಲಾಗಿದೆ. (ಡೆಮೊ ಸಿಮ್ಯುಲೇಶನ್).";
+        if (isTurn2) return "ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಿ ₹12/ಕೆಜಿ ನೀಡಿದರೆ ₹3,600 ಸಿಗುತ್ತದೆ. ಬೇರೆ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ₹16/ಕೆಜಿ ಮಾರಿದರೆ ಸಾರಿಗೆ ವೆಚ್ಚ ಕಳೆದು ಸುಮಾರು ₹4,110 ನಿವ್ವಳ ಲಾಭ ಸಿಗುತ್ತದೆ (+₹510 ಹೆಚ್ಚು). ಬುಕ್ ಮಾಡಬೇಕೇ? (ಹೌದು / ಇಲ್ಲ)";
         return "ಕೋಲಾರ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಇಂದು ಟೊಮೆಟೊ ಬೆಲೆ ಕೆಜಿಗೆ ₹3 ರಿಂದ ₹20 ರವರೆಗೆ ಇದೆ; ಸರಾಸರಿ ಬೆಲೆ ₹10 ಆಗಿದೆ.";
       }
       if (lang === "hi") {
-        if (isTurn3) return "आपके 300 किलो टमाटर के लिए दूसरी मंडी जाने हेतु गाड़ी बुक कर दी गई है। (यह एक डेमो सिमुलेशन है)।";
-        if (isTurn2) return "स्थानीय व्यापारी को ₹12/किलो बेचने पर ₹3,600 मिलेंगे। दूसरी मंडी में ₹16/किलो बेचने पर परिवहन खर्च घटाकर लगभग ₹4,110 शुद्ध मुनाफा होगा (+₹510 अधिक)। क्या मैं गाड़ी बुक कर दूँ? (हाँ / नहीं)";
+        if (isTurn3) return "आपके 300 किलो टमाटर के लिए दूसरी मंडी जाने हेतु गाड़ी बुक कर दी गई है। (डेमो सिमुलेशन)।";
+        if (isTurn2) return "स्थानीय व्यापारी को ₹12/किलो बेचने पर ₹3,600 मिलेंगे। दूसरी मंडी में ₹16/किलो बेचने पर लगभग ₹4,110 शुद्ध मुनाफा होगा (+₹510 अधिक)। क्या गाड़ी बुक कर दूँ? (हाँ / नहीं)";
         return "कोलार मंडी में आज टमाटर का भाव ₹3 से ₹20 प्रति किलो है; औसत भाव ₹10 प्रति किलो चल रहा है।";
       }
       if (isTurn3) return "Transport lorry booking is confirmed for your 300 kg tomato batch to the alternate market. (Demo simulation — no real vehicle dispatched).";
@@ -430,7 +454,7 @@ $html = @'
     }
 
     async function speakReply(text, lang) {
-      setStatus("● Speaking Voice Advisory...", "speaking");
+      setStatus("● Speaking Reply...", "speaking");
       try {
         const audio = new Audio(`${RENDER_TTS}?lang=${encodeURIComponent(lang)}&text=${encodeURIComponent(text)}`);
         audio.onended = () => setStatus("● Ready — Tap to Reply");
@@ -456,7 +480,7 @@ $html = @'
     function toggleMic() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
-        alert("Speech recognition not supported in this browser — tap any of the 3 Turn buttons below!");
+        alert("Mic not supported here — tap any of the 3 Turn buttons below!");
         return;
       }
       if (isListening && recognition) {
@@ -470,28 +494,25 @@ $html = @'
       recognition.onstart = () => {
         isListening = true;
         document.getElementById("micBtn").classList.add("listening");
-        document.getElementById("micBtn").textContent = "🛑 Listening... Speak Now";
+        document.getElementById("micBtn").textContent = "🛑 Listening...";
         setStatus("● Listening to Farmer...", "listening");
       };
       recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        handleQuery(transcript);
+        handleQuery(event.results[0][0].transcript);
       };
       recognition.onerror = () => {
-        setStatus("● Mic error — Try tapping a Turn button below");
+        setStatus("● Mic error — Tap a Turn button below");
       };
       recognition.onend = () => {
         isListening = false;
         document.getElementById("micBtn").classList.remove("listening");
-        document.getElementById("micBtn").textContent = "🎙️ Tap & Speak to MandiMitra";
+        document.getElementById("micBtn").textContent = "🎙️ Tap & Speak";
       };
       recognition.start();
     }
 
     renderPresets();
-    appendMessage("agent", "Welcome to MandiMitra! Ask in English, Tamil, Kannada, or Hindi for today's Kolar mandi prices and net-profit advice.");
+    appendMessage("agent", "Welcome to MandiMitra! Ask in English, Tamil, Kannada, or Hindi for Kolar mandi prices and net-profit advice.");
   </script>
 </body>
 </html>
-'@
-Set-Content -Path "C:\Users\Ashwin kumar S\Desktop\mandimitra-kolar-demo-v1.3\mandimitra\index.html" -Value $html -Encoding UTF8
