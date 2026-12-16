@@ -3,11 +3,11 @@
 
 > **Most agri-apps show mandi prices. MandiMitra helps farmers answer what actually puts more money in their pocket—in their own language, over voice.**
 
-[![Live Demo](https://img.shields.io/badge/Demo-mandimitra--kolar.onrender.com-16a34a?style=for-the-badge)](https://mandimitra-kolar.onrender.com/demo)
+[![Live Mobile Voice App](https://img.shields.io/badge/📱%20Live%20Voice%20App-ashwink--hub.github.io-22c55e?style=for-the-badge)](https://ashwink-hub.github.io/mandimitra-kolar/)
 [![Telephony Bridge](https://img.shields.io/badge/Exotel%20Bridge-Live%20WebSocket-0ea5e9?style=for-the-badge)](https://mandimitra-exotel-bridge.onrender.com/healthz)
 [![Language](https://img.shields.io/badge/Voice%20AI-Tamil%20First-f59e0b?style=for-the-badge)](#live-multi-turn-tamil-voice-flow)
 
-🎥 **[Watch the End-to-End Tamil Voice Demo Video (Google Drive)](https://drive.google.com/file/d/1geSAod2H7rhyq76w-cPJSfIaGQNC34rh/view?usp=sharing)**
+
 
 ---
 
