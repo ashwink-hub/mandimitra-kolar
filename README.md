@@ -23,15 +23,15 @@ A farmer can spend an entire season growing a crop and still lose margin on the 
 
 Real multi-turn Tamil conversation (**Groq Whisper STT → n8n Agent → Neon Postgres Memory → Tamil Neural TTS**) tested across three consecutive turns:
 
-* **Turn 1 — Live Mandi Price Discovery (Tamil Voice In → Voice Out):**
-  * **Farmer asks:** Kolar tomato price today for their produce.
-  * **MandiMitra responds:** Gives Kolar market price range (`₹3` min to `₹20` max, `₹10/kg` average) in natural Tamil.
-* **Turn 2 — Context Memory + Net-Profit Comparison + Consent Gate:**
-  * **Farmer compares:** Local buyer at `₹12/kg` vs. alternate market at `₹16/kg` for the same `300 kg` batch.
-  * **MandiMitra calculates:** `₹3,600` local realization vs. `~₹4,110` net realization after transport & costs (**`~₹510` higher net profit**), then asks for explicit confirmation (`ஆம் / இல்லை`) before booking transport.
-* **Turn 3 — Consent-Gated Action Execution:**
-  * **Farmer confirms:** Requests booking now.
-  * **MandiMitra executes:** Logs the consent-gated transport booking flow with clear demo-mode safety disclosure.
+- **Turn 1 — Live Mandi Price Discovery (Tamil Voice In → Voice Out):**
+  - **Farmer asks:** Kolar tomato price today for their produce.
+  - **MandiMitra responds:** Gives Kolar market price range (`₹3` min to `₹20` max, `₹10/kg` average) in natural Tamil.
+- **Turn 2 — Context Memory + Net-Profit Comparison + Consent Gate:**
+  - **Farmer compares:** Local buyer at `₹12/kg` vs. alternate market at `₹16/kg` for the same `300 kg` batch.
+  - **MandiMitra calculates:** `₹3,600` local realization vs. `~₹4,110` net realization after transport & costs (**`~₹510` higher net profit**), then asks for explicit confirmation (`ஆம் / இல்லை`) before booking transport.
+- **Turn 3 — Consent-Gated Action Execution:**
+  - **Farmer confirms:** Requests booking now.
+  - **MandiMitra executes:** Logs the consent-gated transport booking flow with clear demo-mode safety disclosure.
 
 ---
 
@@ -53,12 +53,14 @@ Real multi-turn Tamil conversation (**Groq Whisper STT → n8n Agent → Neon Po
                         │
                         ▼
              [Tamil Neural TTS → Audio Reply]
+```
+
 ### Core Components
-* **Conversational Agent & Orchestration (`n8n`):** Handles multi-turn intent routing, net-profit reasoning, and explicit consent checks.
-* **Persistent Memory (`Neon Postgres`):** Maintains conversation context across turns so farmers don't repeat crop or quantity details.
-* **Speech & Voice Pipeline (`Groq Whisper` + Tamil Neural TTS):** Transcribes Tamil speech and synthesizes natural Tamil voice responses.
-* **Telephony & Web Bridge (`Render` + `Exotel` WebSocket):** Bridges voice/WebSocket streams (`wss://mandimitra-exotel-bridge.onrender.com/media`) and serves the `/demo` Kolar simulator & Judge X-Ray view.
-* **Modular Backend (`FastAPI` & Python):** Clean separation across request handling, market pricing, net-value/spoilage/geo calculations, consent-gated booking logic, and security/webhook controls.
+- **Conversational Agent & Orchestration (`n8n`):** Handles multi-turn intent routing, net-profit reasoning, and explicit consent checks.
+- **Persistent Memory (`Neon Postgres`):** Maintains conversation context across turns so farmers don't repeat crop or quantity details.
+- **Speech & Voice Pipeline (`Groq Whisper` + Tamil Neural TTS):** Transcribes Tamil speech and synthesizes natural Tamil voice responses.
+- **Telephony & Web Bridge (`Render` + `Exotel` WebSocket):** Bridges voice/WebSocket streams (`wss://mandimitra-exotel-bridge.onrender.com/media`) and serves the `/demo` Kolar simulator & Judge X-Ray view.
+- **Modular Backend (`FastAPI` & Python):** Clean separation across request handling, market pricing, net-value/spoilage/geo calculations, consent-gated booking logic, and security/webhook controls.
 
 ---
 
@@ -81,9 +83,9 @@ MandiMitra starts as a voice-first advisory assistant and scales into a **B2B & 
 
 ## 🛡️ Trust, Guardrails & Honest Prototype Status
 
-* **Consent-First Actions:** No booking or external action proceeds without explicit user confirmation.
-* **Transparent Assumptions:** Current demo runs with demonstration/sample pricing and simulated bookings where live partner APIs or PSTN trial provisioning are not yet connected; official feeds and partner verifications plug in cleanly via modular service boundaries.
-* **Privacy & Safety:** Built with input validation, webhook/API security patterns, and explicit simulation disclosures.
+- **Consent-First Actions:** No booking or external action proceeds without explicit user confirmation.
+- **Transparent Assumptions:** Current demo runs with demonstration/sample pricing and simulated bookings where live partner APIs or PSTN trial provisioning are not yet connected; official feeds and partner verifications plug in cleanly via modular service boundaries.
+- **Privacy & Safety:** Built with input validation, webhook/API security patterns, and explicit simulation disclosures.
 
 ---
 
@@ -95,3 +97,8 @@ cd mandimitra-kolar
 pip install -r requirements.txt
 python -m mandimitra.cli seed-demo
 python -m mandimitra.cli serve
+```
+
+- **Interactive Demo UI:** `http://127.0.0.1:8000/demo`
+- **API Docs:** `http://127.0.0.1:8000/docs`
+- **Test Suite:** `pytest`
