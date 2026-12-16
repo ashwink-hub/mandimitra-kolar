@@ -53,3 +53,45 @@ Real multi-turn Tamil conversation (**Groq Whisper STT → n8n Agent → Neon Po
                         │
                         ▼
              [Tamil Neural TTS → Audio Reply]
+### Core Components
+* **Conversational Agent & Orchestration (`n8n`):** Handles multi-turn intent routing, net-profit reasoning, and explicit consent checks.
+* **Persistent Memory (`Neon Postgres`):** Maintains conversation context across turns so farmers don't repeat crop or quantity details.
+* **Speech & Voice Pipeline (`Groq Whisper` + Tamil Neural TTS):** Transcribes Tamil speech and synthesizes natural Tamil voice responses.
+* **Telephony & Web Bridge (`Render` + `Exotel` WebSocket):** Bridges voice/WebSocket streams (`wss://mandimitra-exotel-bridge.onrender.com/media`) and serves the `/demo` Kolar simulator & Judge X-Ray view.
+* **Modular Backend (`FastAPI` & Python):** Clean separation across request handling, market pricing, net-value/spoilage/geo calculations, consent-gated booking logic, and security/webhook controls.
+
+---
+
+## 💰 Business Model & Path to Scale
+
+MandiMitra starts as a voice-first advisory assistant and scales into a **B2B & market-access infrastructure layer**:
+
+| Stakeholder | Value Delivered | Monetization / Commercial Path |
+| :--- | :--- | :--- |
+| **FPOs & Cooperatives** | Better selling timing, net-margin clarity, and coordinated dispatch | B2B SaaS / per-member or cooperative workflow plans |
+| **Logistics & Cold-Chain Partners** | High-intent, consent-verified transport/storage enquiries | Verified partner lead/dispatch facilitation fees |
+| **Institutional Buyers & Agri-Enterprises** | Structured supply visibility & regional procurement intelligence | Enterprise data & procurement workflow agreements |
+
+### Rollout Roadmap
+1. **Phase 1 (Current):** Kolar pilot workflow, multi-turn Tamil voice pipeline, net-realisation logic, and consent-gated booking flow.
+2. **Phase 2 (Next):** Live official mandi feeds (Agmarknet / `data.gov.in`), field-calibrated transport/spoilage cost curves, and expanded regional dialects.
+3. **Phase 3 (Scale):** Verified FPO, warehouse, and fleet partner integrations across high-volume horticultural clusters.
+
+---
+
+## 🛡️ Trust, Guardrails & Honest Prototype Status
+
+* **Consent-First Actions:** No booking or external action proceeds without explicit user confirmation.
+* **Transparent Assumptions:** Current demo runs with demonstration/sample pricing and simulated bookings where live partner APIs or PSTN trial provisioning are not yet connected; official feeds and partner verifications plug in cleanly via modular service boundaries.
+* **Privacy & Safety:** Built with input validation, webhook/API security patterns, and explicit simulation disclosures.
+
+---
+
+## 🚀 Quick Start (Local)
+
+```bash
+git clone [https://github.com/ashwink-hub/mandimitra-kolar.git](https://github.com/ashwink-hub/mandimitra-kolar.git)
+cd mandimitra-kolar
+pip install -r requirements.txt
+python -m mandimitra.cli seed-demo
+python -m mandimitra.cli serve
