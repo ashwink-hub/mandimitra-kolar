@@ -1,0 +1,497 @@
+$html = @'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MandiMitra — Voice Agri-Market Intelligence</title>
+  <style>
+    :root {
+      --bg: #07110d;
+      --card: #0f1f18;
+      --card-2: #152920;
+      --border: #234234;
+      --accent: #22c55e;
+      --accent-dark: #15803d;
+      --amber: #f59e0b;
+      --text: #f0fdf4;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #102a1f 0%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+    .phone-shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 18px 16px 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .pill {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .lang-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .lang-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .lang-btn.active {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .call-card {
+      background: linear-gradient(160deg, #132a20 0%, #0b1913 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 14px;
+      text-align: center;
+      position: relative;
+    }
+    .status-line {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4ade80;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .wave {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      margin: 8px 0;
+    }
+    .wave span {
+      width: 5px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: 0.2s;
+    }
+    .wave.speaking span, .wave.listening span {
+      animation: bounce 0.7s infinite ease-in-out;
+    }
+    .wave span:nth-child(2) { animation-delay: 0.1s; }
+    .wave span:nth-child(3) { animation-delay: 0.2s; }
+    .wave span:nth-child(4) { animation-delay: 0.3s; }
+    .wave span:nth-child(5) { animation-delay: 0.15s; }
+    @keyframes bounce {
+      0%, 100% { height: 8px; opacity: 0.5; }
+      50% { height: 30px; opacity: 1; }
+    }
+    .mic-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #03150a;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
+    }
+    .mic-btn.listening {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+    }
+    .presets-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .presets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .preset-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 13px;
+      font-size: 0.83rem;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .preset-btn:active { transform: scale(0.99); border-color: var(--accent); }
+    .preset-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-right: 6px;
+      text-transform: uppercase;
+    }
+    .chat-box {
+      background: #09140f;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .msg.farmer {
+      background: #173326;
+      border: 1px solid #26523e;
+      align-self: flex-end;
+      max-width: 88%;
+    }
+    .msg.agent {
+      background: #111f26;
+      border: 1px solid #223b47;
+      align-self: flex-start;
+      max-width: 94%;
+    }
+    .msg-role {
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.75;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .metric {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+    }
+    .metric .k { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; }
+    .metric .v { font-size: 0.86rem; font-weight: 700; color: #4ade80; margin-top: 2px; }
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .reset-link {
+      color: #4ade80;
+      background: none;
+      border: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-shell">
+    <div class="topbar">
+      <div class="brand">🌾 MandiMitra</div>
+      <div class="pill">Kolar Live • Voice AI</div>
+    </div>
+
+    <div class="lang-bar">
+      <button class="lang-btn active" data-lang="en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" data-lang="ta" onclick="setLang('ta')">தமிழ்</button>
+      <button class="lang-btn" data-lang="kn" onclick="setLang('kn')">ಕನ್ನಡ</button>
+      <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
+    </div>
+
+    <div class="call-card">
+      <div class="status-line" id="statusText">● Ready — Kolar Mandi Voice Assistant</div>
+      <div class="wave" id="waveAnim">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <button class="mic-btn" id="micBtn" onclick="toggleMic()">
+        🎙️ Tap &amp; Speak to MandiMitra
+      </button>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="k">Kolar Tomato</div>
+        <div class="v" id="mRate">₹3–₹20/kg</div>
+      </div>
+      <div class="metric">
+        <div class="k">Net Advantage</div>
+        <div class="v" id="mNet">+₹510 Net</div>
+      </div>
+      <div class="metric">
+        <div class="k">Consent Gate</div>
+        <div class="v" id="mConsent">Protected</div>
+      </div>
+    </div>
+
+    <div class="presets-label">3-Turn Demo Flow (Tap or Speak)</div>
+    <div class="presets" id="presetContainer"></div>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="footer-note">
+      <span>n8n Agent + Neon Memory + TTS</span>
+      <button class="reset-link" onclick="resetSession()">New Farmer Session</button>
+    </div>
+  </div>
+
+  <script>
+    const N8N_WEBHOOK = "https://lokiodinsonn.app.n8n.cloud/webhook/mandimitra-farmer";
+    const RENDER_TTS = "https://mandimitra-kolar.onrender.com/demo/api/tts";
+
+    let currentLang = "en";
+    let sessionId = "mobile-demo-" + Date.now();
+    let recognition = null;
+    let isListening = false;
+
+    const PRESETS = {
+      en: [
+        { tag: "Turn 1 • Price", text: "Hello, I have 300 kg of tomatoes. What is today's price in Kolar mandi?" },
+        { tag: "Turn 2 • Net Profit", text: "A local buyer offers 12 rupees per kg, while another market offers 16 rupees. Which gives more profit?" },
+        { tag: "Turn 3 • Consent", text: "Yes, please book the transport lorry for me now." }
+      ],
+      ta: [
+        { tag: "Turn 1 • விலை", text: "வணக்கம், என்னிடம் 300 கிலோ தக்காளி இருக்கு. கோலாரில் இன்று என்ன விலை?" },
+        { tag: "Turn 2 • லாபம்", text: "உள்ளூர் வியாபாரி கிலோ 12 ரூபாய் தந்தால், வேறு சந்தையில் 16 ரூபாய் கிடைத்தால் எது லாபம்?" },
+        { tag: "Turn 3 • முன்பதிவு", text: "ஆம், எனக்காக இப்போது லாரி முன்பதிவு செய்து விடுங்கள்." }
+      ],
+      kn: [
+        { tag: "Turn 1 • ಬೆಲೆ", text: "ನಮಸ್ಕಾರ, ನನ್ನ ಬಳಿ 300 ಕೆಜಿ ಟೊಮೆಟೊ ಇದೆ. ಕೋಲಾರ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಇಂದಿನ ಬೆಲೆ ಎಷ್ಟು?" },
+        { tag: "Turn 2 • ಲಾಭ", text: "ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಿ 12 ರೂಪಾಯಿ ಕೊಡುತ್ತಾರೆ, ಬೇರೆ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ 16 ರೂಪಾಯಿ ಸಿಗುತ್ತದೆ. ಯಾವುದು ಲಾಭ?" },
+        { tag: "Turn 3 • ಒಪ್ಪಿಗೆ", text: "ಹೌದು, ದಯವಿಟ್ಟು ಈಗಲೇ ಲಾರಿ ಬುಕ್ ಮಾಡಿ." }
+      ],
+      hi: [
+        { tag: "Turn 1 • भाव", text: "नमस्ते, मेरे पास 300 किलो टमाटर हैं। आज कोलार मंडी में क्या भाव है?" },
+        { tag: "Turn 2 • मुनाफा", text: "स्थानीय व्यापारी 12 रुपये प्रति किलो दे रहा है, दूसरी मंडी में 16 रुपये मिल रहे हैं। किसमें ज्यादा फायदा है?" },
+        { tag: "Turn 3 • सहमति", text: "हाँ, कृपया मेरे लिए अभी गाड़ी बुक कर दीजिए।" }
+      ]
+    };
+
+    const SPEECH_LOCALES = { en: "en-IN", ta: "ta-IN", kn: "kn-IN", hi: "hi-IN" };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      renderPresets();
+      setStatus(`● Language switched to ${lang.toUpperCase()} — Ready`);
+    }
+
+    function renderPresets() {
+      const box = document.getElementById("presetContainer");
+      box.innerHTML = PRESETS[currentLang].map((p, idx) => `
+        <button class="preset-btn" onclick="sendFarmerQuery(${idx})">
+          <span class="preset-tag">${p.tag}</span>${p.text}
+        </button>
+      `).join("");
+    }
+
+    function setStatus(text, mode = "") {
+      document.getElementById("statusText").textContent = text;
+      const wave = document.getElementById("waveAnim");
+      wave.className = "wave " + mode;
+    }
+
+    function appendMessage(role, text) {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      div.innerHTML = `<div class="msg-role">${role === "farmer" ? "👨‍🌾 Farmer" : "🌾 MandiMitra AI"}</div>${text}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function resetSession() {
+      sessionId = "mobile-demo-" + Date.now();
+      document.getElementById("chatBox").innerHTML = "";
+      document.getElementById("mConsent").textContent = "Protected";
+      setStatus("● New Farmer Session Started");
+    }
+
+    async function sendFarmerQuery(presetIdx) {
+      const text = PRESETS[currentLang][presetIdx].text;
+      await handleQuery(text);
+    }
+
+    async function handleQuery(text) {
+      appendMessage("farmer", text);
+      setStatus("● Consulting Kolar Mandi & Net-Profit Engine...", "listening");
+
+      if (/book|முன்பதிவு|ಬುಕ್|बुक|yes|ஆம்|ಹೌದು|हाँ/i.test(text)) {
+        document.getElementById("mConsent").textContent = "Confirmed ✓";
+      }
+
+      let reply = "";
+      try {
+        const res = await fetch(N8N_WEBHOOK, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            session_id: sessionId,
+            text: text,
+            language: currentLang
+          })
+        });
+        const data = await res.json();
+        reply = data.reply || data.output || data.text || (Array.isArray(data) && data[0]?.reply) || "";
+      } catch (e) {
+        reply = "";
+      }
+
+      if (!reply) {
+        reply = fallbackReply(text, currentLang);
+      }
+
+      appendMessage("agent", reply);
+      speakReply(reply, currentLang);
+    }
+
+    function fallbackReply(text, lang) {
+      const isTurn3 = /book|முன்பதிவு|ಬುಕ್|बुक|yes|ஆம்|ಹೌದು|हाँ/i.test(text);
+      const isTurn2 = /12|16|profit|லாபம்|ಲಾಭ|फायदा|முनाफा/i.test(text);
+
+      if (lang === "ta") {
+        if (isTurn3) return "உங்கள் 300 கிலோ தக்காளிக்கு வேறு சந்தைக்குச் செல்ல லாரி முன்பதிவு செய்யப்பட்டுள்ளது. (இது ஒரு டெமோ சோதனையாகும்).";
+        if (isTurn2) return "உள்ளூர் வியாபாரி கிலோ ₹12 கொடுத்தால் ₹3,600 கிடைக்கும். வேறு சந்தையில் கிலோ ₹16 விற்றால் போக்குவரத்து செலவு போக சுமார் ₹4,110 கிடைக்கும்; அதாவது ₹510 லாபம் அதிகம். லாரி முன்பதிவு செய்ய வேண்டுமா? (ஆம் / இல்லை)";
+        return "கோலார் சந்தையில் இன்று தக்காளி விலை கிலோ ₹3 முதல் ₹20 வரை உள்ளது; சராசரி விலை கிலோ ₹10 ஆகும்.";
+      }
+      if (lang === "kn") {
+        if (isTurn3) return "ನಿಮ್ಮ 300 ಕೆಜಿ ಟೊಮೆಟೊ ಸಾಗಿಸಲು ಲಾರಿ ಬುಕ್ ಮಾಡಲಾಗಿದೆ. (ಇದು ಡೆಮೊ ಸಿಮ್ಯುಲೇಶನ್ ಆಗಿದೆ).";
+        if (isTurn2) return "ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಿ ₹12/ಕೆಜಿ ನೀಡಿದರೆ ₹3,600 ಸಿಗುತ್ತದೆ. ಬೇರೆ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ₹16/ಕೆಜಿ ಮಾರಿದರೆ ಸಾರಿಗೆ ವೆಚ್ಚ ಕಳೆದು ಸುಮಾರು ₹4,110 ನಿವ್ವಳ ಲಾಭ ಸಿಗುತ್ತದೆ (+₹510 ಹೆಚ್ಚು). ಲಾರಿ ಬುಕ್ ಮಾಡಬೇಕೇ? (ಹೌದು / ಇಲ್ಲ)";
+        return "ಕೋಲಾರ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಇಂದು ಟೊಮೆಟೊ ಬೆಲೆ ಕೆಜಿಗೆ ₹3 ರಿಂದ ₹20 ರವರೆಗೆ ಇದೆ; ಸರಾಸರಿ ಬೆಲೆ ₹10 ಆಗಿದೆ.";
+      }
+      if (lang === "hi") {
+        if (isTurn3) return "आपके 300 किलो टमाटर के लिए दूसरी मंडी जाने हेतु गाड़ी बुक कर दी गई है। (यह एक डेमो सिमुलेशन है)।";
+        if (isTurn2) return "स्थानीय व्यापारी को ₹12/किलो बेचने पर ₹3,600 मिलेंगे। दूसरी मंडी में ₹16/किलो बेचने पर परिवहन खर्च घटाकर लगभग ₹4,110 शुद्ध मुनाफा होगा (+₹510 अधिक)। क्या मैं गाड़ी बुक कर दूँ? (हाँ / नहीं)";
+        return "कोलार मंडी में आज टमाटर का भाव ₹3 से ₹20 प्रति किलो है; औसत भाव ₹10 प्रति किलो चल रहा है।";
+      }
+      if (isTurn3) return "Transport lorry booking is confirmed for your 300 kg tomato batch to the alternate market. (Demo simulation — no real vehicle dispatched).";
+      if (isTurn2) return "Selling locally at ₹12/kg yields ₹3,600. Selling at the alternate market at ₹16/kg nets ~₹4,110 after transport and mandi fees — giving you ~₹510 higher net profit. Would you like me to book transport now? (Yes / No)";
+      return "Today in Kolar mandi, tomato prices range from ₹3 to ₹20 per kg, with an average rate of ₹10 per kg.";
+    }
+
+    async function speakReply(text, lang) {
+      setStatus("● Speaking Voice Advisory...", "speaking");
+      try {
+        const audio = new Audio(`${RENDER_TTS}?lang=${encodeURIComponent(lang)}&text=${encodeURIComponent(text)}`);
+        audio.onended = () => setStatus("● Ready — Tap to Reply");
+        audio.onerror = () => browserSpeak(text, lang);
+        await audio.play();
+      } catch (e) {
+        browserSpeak(text, lang);
+      }
+    }
+
+    function browserSpeak(text, lang) {
+      if (!("speechSynthesis" in window)) {
+        setStatus("● Ready — Tap to Reply");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = SPEECH_LOCALES[lang] || "en-IN";
+      u.onend = () => setStatus("● Ready — Tap to Reply");
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert("Speech recognition not supported in this browser — tap any of the 3 Turn buttons below!");
+        return;
+      }
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+      recognition = new SpeechRec();
+      recognition.lang = SPEECH_LOCALES[currentLang] || "en-IN";
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        document.getElementById("micBtn").classList.add("listening");
+        document.getElementById("micBtn").textContent = "🛑 Listening... Speak Now";
+        setStatus("● Listening to Farmer...", "listening");
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        handleQuery(transcript);
+      };
+      recognition.onerror = () => {
+        setStatus("● Mic error — Try tapping a Turn button below");
+      };
+      recognition.onend = () => {
+        isListening = false;
+        document.getElementById("micBtn").classList.remove("listening");
+        document.getElementById("micBtn").textContent = "🎙️ Tap & Speak to MandiMitra";
+      };
+      recognition.start();
+    }
+
+    renderPresets();
+    appendMessage("agent", "Welcome to MandiMitra! Ask in English, Tamil, Kannada, or Hindi for today's Kolar mandi prices and net-profit advice.");
+  </script>
+</body>
+</html>
+'@
+Set-Content -Path "C:\Users\Ashwin kumar S\Desktop\mandimitra-kolar-demo-v1.3\mandimitra\index.html" -Value $html -Encoding UTF8
